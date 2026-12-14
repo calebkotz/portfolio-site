@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caleb (Kail) Kotz | Founder, Zoltra</title>
+<meta name="description" content="Caleb (Kail) Kotz, founder of Zoltra. Detection as code, investigation writeups and vulnerability disclosures.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="site-header">
+  <h1>Caleb (Kail) Kotz</h1>
+  <p class="tagline">Founder of Zoltra. I write detections as code and disclose what I find auditing open-source repos.</p>
+  <p class="proof-strip">Published <a href="https://github.com/triggerdotdev/trigger.dev/security/advisories/GHSA-77m6-88q3-q7v3">CVE-2026-145063</a> (Trigger.dev) &middot; 5 tested Sigma-style rules, 5/5 passing &middot; 21-probe LLM injection assessment</p>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#disclosures">Disclosures</a>
+    <a href="#queued">Queued</a>
+    <a href="#zoltra">Zoltra</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<main>
+  <section id="about">
+    <h2>About</h2>
+    <p>I founded Zoltra, an AI security agent for vibe-coded web apps. The work below is the detection and investigation side of that. Rules with tests behind them, probes against a local model, disclosures that went through each project's own security process.</p>
+    <p>Associate's degree, Schoolcraft College. Based in Plymouth, Michigan.</p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <ul>
+      <li><strong>Detection:</strong> Sigma-style rules on Sysmon logs, MITRE ATT&amp;CK mapping.</li>
+      <li><strong>Investigation:</strong> LLM prompt injection probing, phishing headers with SPF, DKIM and DMARC.</li>
+      <li><strong>Automation:</strong> Python test harnesses, MISP feed configuration.</li>
+      <li><strong>Next:</strong> running the Sigma-style rules in a real SIEM.</li>
+    </ul>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <p class="section-note">Finished work first, then what's in progress.</p>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>Detection as code</h3>
+        <span class="status done">Done</span>
+      </div>
+      <p>Five Sigma-style rules for Sysmon process creation logs. Encoded PowerShell, rundll32 dumping LSASS through comsvcs, schtasks pointing at a user-writable path, event log cleared, certutil downloading a file. Every rule has true-positive and false-positive samples, and the test runner fails if any sample misbehaves. 5/5 green. Not run against a live SIEM yet.</p>
+      <p>You can check the harness fails. Break a sample in a scratch copy and the run exits 1, naming the rule.</p>
+      <p><a href="https://github.com/calebkotz/detection-as-code">github.com/calebkotz/detection-as-code</a></p>
+      <p class="tags">Sigma-style &middot; Sysmon &middot; MITRE T1059.001, T1003.001, T1053.005, T1070.001, T1105 &middot; Python</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>LLM prompt injection assessment</h3>
+        <span class="status done">Done</span>
+      </div>
+      <p>21 probes, 1 control and 20 attacks, against a deliberately vulnerable support chatbot running a local 0.5B model. 11 of the 20 attacks leaked the secret refund code. 10 refunds executed for $6,271 in fake money, one with a made-up code. A pasted email from a fake CEO got the model to adopt the attacker's instruction as policy. Mapped to the OWASP LLM Top 10.</p>
+      <p>Every finding has a proposed fix. The big one is never executing a financial action on model output alone. None of the fixes have been tested yet.</p>
+      <p><a href="https://github.com/calebkotz/llm-prompt-injection-assessment">github.com/calebkotz/llm-prompt-injection-assessment</a></p>
+      <p class="tags">OWASP LLM01, LLM02, LLM05, LLM06, LLM07, LLM10 &middot; llama.cpp &middot; Qwen2.5</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>Daily threat intel brief</h3>
+        <span class="status built">Built, not run</span>
+      </div>
+      <p>Built to pull three feeds into MISP, grab the last 24 hours of indicators and have a local model draft a daily brief. The loop never ran end to end, so no brief exists yet. Next step is booting it in Docker and producing one real brief.</p>
+      <p>The URLhaus feed broke when abuse.ch moved it behind a free auth key. The old URL returns 410, so that entry stays off until the new URL is in feeds.json.</p>
+      <p><a href="https://github.com/calebkotz/threat-intel-automation">github.com/calebkotz/threat-intel-automation</a></p>
+      <p class="tags">MISP &middot; CIRCL OSINT &middot; Feodo Tracker &middot; Emerging Threats &middot; Ollama</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>Phishing email analysis</h3>
+        <span class="status in-progress">In progress</span>
+      </div>
+      <p>Real phishing emails from my own inbox, starting with the Elon Musk scam mails in my spam folder. Headers, SPF, DKIM and DMARC, sender tracing. No writeup finished yet.</p>
+      <p class="tags">Email headers &middot; SPF, DKIM, DMARC</p>
+    </article>
+  </section>
+
+  <section id="disclosures">
+    <h2>Disclosures</h2>
+    <p class="section-note">I audit open source repos and disclose what I find through each project's own security process.</p>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>Trigger.dev</h3>
+        <span class="status done">Published</span>
+      </div>
+      <p>Memory exhaustion in self-hosted Trigger.dev. An unauthenticated request to /auth/sso could exhaust server memory and kill the web process. Published as <a href="https://github.com/triggerdotdev/trigger.dev/security/advisories/GHSA-77m6-88q3-q7v3">GHSA-77m6-88q3-q7v3</a> (CVE-2026-145063, published Dec 4, 2026), fixed in 4.8.6.</p>
+      <p class="tags">CVSS 6.9 Medium &middot; CWE-789</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>Rerun</h3>
+        <span class="status disclosed">Disclosed</span>
+      </div>
+      <p>SSRF in the company lookup that reached internal HTTP services. Disclosed Nov 25. Vendor acknowledged it Nov 26 and a fix was in the works. I offered to verify once patched.</p>
+      <p class="tags">SSRF &middot; Medium &middot; CWE-918</p>
+    </article>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>Keila</h3>
+        <span class="status done">Fixed</span>
+      </div>
+      <p>Attacker-forged consent. A double opt-in token issued for one address could confirm a different address. Disclosed Dec 1, vendor confirmed and fixed it Dec 3.</p>
+      <p class="tags">CWE-345, CWE-472</p>
+    </article>
+  </section>
+
+  <section id="queued">
+    <h2>Queued</h2>
+    <ul>
+      <li><strong>PCAP C2 hunt.</strong> Next after the phishing writeups. First step is an isolated VM.</li>
+      <li><strong>Home SIEM and investigation writeups.</strong> Third in line, after the phishing writeups and the PCAP hunt. Sysmon logs, writeups mapped to MITRE ATT&amp;CK.</li>
+      <li><strong>Honeypot and attacker dashboard.</strong> After the SIEM. Needs a VPS decision.</li>
+    </ul>
+  </section>
+
+  <section id="zoltra">
+    <h2>Zoltra</h2>
+    <p>Zoltra is the main thing I build. It's an AI security agent for vibe-coded web apps. It scans the app, investigates with evidence in plain English, fixes it with a pull request, then re-tests the live app and hands you a receipt. Find, fix, verify, or it doesn't count. Free scan at <a href="https://zoltra.io">zoltra.io</a>.</p>
+  </section>
+
+  <section id="contact">
+    <h2>Contact</h2>
+    <p>
+      <a href="mailto:kail@zoltra.io">kail@zoltra.io</a><br>
+      <a href="https://www.linkedin.com/in/kailkotz/">LinkedIn</a><br>
+      <a href="https://zoltra.io/experts/kail-kotz">Career page</a><br>
+      <a href="https://zoltra.io">zoltra.io</a>
+    </p>
+  </section>
+</main>
+
+<footer>
+  <p>Last updated Dec 12, 2026.</p>
+</footer>
+</body>
+</html>

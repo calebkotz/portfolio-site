@@ -1,0 +1,147 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: #fafaf8;
+  color: #1c1c1a;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+a { color: #1d4ed8; }
+a:hover { color: #1e40af; }
+
+.site-header {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 56px 20px 8px;
+}
+
+.site-header h1 {
+  font-size: 34px;
+  line-height: 1.2;
+  margin: 0 0 8px;
+  letter-spacing: -0.02em;
+}
+
+.tagline {
+  font-size: 19px;
+  color: #44443f;
+  margin: 0 0 20px;
+}
+
+.site-header nav {
+  border-top: 1px solid #e3e3df;
+  border-bottom: 1px solid #e3e3df;
+  padding: 10px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+}
+
+.site-header nav a {
+  color: #1c1c1a;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 15px;
+}
+.site-header nav a:hover { color: #1d4ed8; }
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px 20px 40px;
+}
+
+section { margin-top: 40px; }
+
+h2 {
+  font-size: 22px;
+  margin: 0 0 12px;
+  letter-spacing: -0.01em;
+}
+
+h3 {
+  font-size: 18px;
+  margin: 0;
+}
+
+.section-note {
+  color: #555550;
+  font-size: 15px;
+  margin: 0 0 16px;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e3e3df;
+  border-radius: 10px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+
+.card p { margin: 10px 0 0; }
+
+.card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.status {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.tags {
+  color: #555550;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.proof-strip {
+  font-size: 15px;
+  font-weight: 600;
+  color: #166534;
+  background: #dcfce7;
+  border: 1px solid #bbf7d0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin: 0 0 20px;
+}
+
+#queued ul, #skills ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+#queued li, #skills li { margin-bottom: 8px; }
+
+.status.built { background: #ccfbf1; color: #0f766e; }
+.status.disclosed { background: #dbeafe; color: #1e40af; }
+.status.in-progress { background: #fef3c7; color: #92400e; }
+.status.done { background: #dcfce7; color: #166534; }
+
+footer {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px 48px;
+  color: #77776f;
+  font-size: 14px;
+  border-top: 1px solid #e3e3df;
+}
+
+footer p { margin: 16px 0 0; }
+
+@media (max-width: 520px) {
+  .site-header h1 { font-size: 28px; }
+  .tagline { font-size: 17px; }
+}
