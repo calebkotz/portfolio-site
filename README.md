@@ -1,38 +1,29 @@
-# Kail Kotz SOC Portfolio Site
+# Kail Kotz portfolio site
 
-Static site, two files, no framework, no build step, no external assets. Local only, not published.
+Two files. index.html holds the copy and structure, styles.css holds the look. Plain HTML and CSS, no framework, no build step, no external assets.
 
-## Files
+I founded Zoltra, the software guard for cloud-hosted web apps against AI attacks. This site is the detection and investigation side of that work. Rules with tests behind them, probes against a local model, disclosures that went through each project's own security process.
 
-- `index.html`: all copy and structure
-- `styles.css`: light, clean theme
+The repo is public. The site itself is not hosted anywhere yet, tbh. Opening index.html in a browser works fine. Serving the folder with `python3 -m http.server` works too, and that is how I check it the way a visitor would.
 
-## Preview locally
+## What is on it
 
-Open `index.html` in a browser, or serve it with `python3 -m http.server` from this folder.
+- **Hugging Face incident deconstruction and attack lab simulation.** Research, published. I pulled the July 2026 incident apart stage by stage from the public record, then rebuilt a similar 6-stage attack in an isolated lab and tested whether a defensive agent watching live telemetry could recognize it while benign traffic kept flowing. With internal runtime telemetry it recognized the compromise in 4 of 5 blinded trials. With edge access logs alone, 0 of 5. The lab tested recognition and alerting, not containment, and the writeup says so. [Zoltra Guardian Attack Lab: Technical Research Brief](https://zoltra.io/research/guardian-attack-lab-technical-brief) and two videos on the [Zoltra Security channel](https://www.youtube.com/@zoltra-io). Lab code is proprietary and not published.
+- **Detection as code.** 5 Sigma-style rules for Sysmon Event 1, each with true-positive and false-positive samples and a Python test runner. 5/5 pass locally. The CI workflow is written but not in that repo yet, and the rules have not run against a real SIEM. [github.com/calebkotz/detection-as-code](https://github.com/calebkotz/detection-as-code)
+- **LLM prompt injection assessment.** 21 probes, 1 control and 20 attacks, against a deliberately vulnerable support chatbot on a local 0.5B model. 11 of the 20 attacks leaked the secret refund code. 10 refunds executed for $6,271 in fake money. Fixes are proposed in the report and none of them have been tested yet. [github.com/calebkotz/llm-prompt-injection-assessment](https://github.com/calebkotz/llm-prompt-injection-assessment)
+- **Daily threat intel brief.** Built, not run. MISP pulling three feeds, a script grabbing the last 24 hours of indicators, a local model drafting a brief. The loop never ran end to end, so no brief exists yet. [github.com/calebkotz/threat-intel-automation](https://github.com/calebkotz/threat-intel-automation)
+- **Phishing email analysis.** In progress. Real phishing emails from my own inbox, headers and SPF, DKIM and DMARC. No writeup finished yet.
 
-## Publish (when Kail says go)
+Queued behind those: a PCAP C2 hunt, a home SIEM with investigation writeups, and a honeypot with an attacker dashboard.
 
-Cheapest path is GitHub Pages, free:
+## Disclosures
 
-1. Create a repo (for example `kailkotz.github.io`, or any repo with Pages enabled).
-2. Push these two files to it.
-3. Enable Pages in the repo settings. Site goes live at `https://kailkotz.github.io/` (or the repo's Pages URL).
+- **Trigger.dev.** Memory exhaustion in self-hosted Trigger.dev through an unauthenticated request to /auth/sso. Published as [GHSA-77m6-88q3-q7v3](https://github.com/triggerdotdev/trigger.dev/security/advisories/GHSA-77m6-88q3-q7v3), CVE-2026-145063, CVSS 6.9, CWE-789, fixed in 4.8.6.
+- **Rerun.** SSRF in the company lookup that reached internal HTTP services, CWE-918. Disclosed Nov 25, 2026. Vendor acknowledged it Nov 26 and a fix was in the works. I offered to verify once patched.
+- **Keila.** Attacker-forged consent. A double opt-in token issued for one address could confirm a different address. CWE-345 and CWE-472. Disclosed Dec 1, 2026, vendor confirmed and fixed it Dec 3.
 
-Alternatives that also cost nothing: Netlify Drop (drag the folder onto drop.netlify.com) or Cloudflare Pages. Do not pay for hosting for this.
+## Contact
 
-## Before publishing
+kail@zoltra.io, [LinkedIn](https://www.linkedin.com/in/kailkotz/), and the career page at [zoltra.io/experts/kail-kotz](https://zoltra.io/experts/kail-kotz). Free scan at [zoltra.io](https://zoltra.io).
 
-The site is not a proof portfolio until the finished projects are linkable. At minimum, push detection-as-code and the LLM prompt injection report to GitHub first, then add "View repository" / "Read report" links to those cards. Do not invent URLs. Do not publish with dead links.
-
-## Verified facts (Dec 11, 2026)
-
-- **Trigger.dev: PUBLISHED.** Memory exhaustion via unauthenticated request to /auth/sso. GHSA-77m6-88q3-q7v3, CVE-2026-145063, CVSS 6.9, CWE-789, fixed in 4.8.6. Verified from Kail's Nov 20 sent email to chris@rdrn.me and from public CVE records.
-- **Rerun (not Resend): DISCLOSED.** SSRF, Medium, CWE-918, in the company lookup reaching internal HTTP services. Disclosed Nov 25 to help@rerun.build, vendor acknowledged Nov 26, fix in the works. Kail offered to verify once patched (Dec 2 follow-up).
-- **Keila: FIXED.** Attacker-forged consent, double opt-in token issued for one address could confirm a different address. CWE-345, CWE-472. Disclosed Dec 1, vendor confirmed and fixed Dec 3.
-- **LLM prompt injection assessment: DONE.** Local vulnerable demo app (fake support chatbot, Qwen2.5-0.5B-Instruct via llama.cpp). 21 probes, 1 control + 20 attacks. Secret refund code leaked in 11 of 20 attacks. 10 refunds executed, $6,271 fake money, including one with a fake code. OWASP LLM01, LLM02, LLM05, LLM06, LLM07, LLM10 confirmed.
-- **Detection as code: DONE.** 5 Sigma-style rules for Sysmon Event 1 (T1059.001, T1003.001, T1053.005, T1070.001, T1105). True-positive and false-positive fixtures per rule, Python test runner, 5/5 pass. A GitHub Actions workflow is written but has never run, nothing is on GitHub yet. Not yet validated against a real SIEM.
-- **Daily threat intel brief: BUILT, not run end to end.** MISP stack, 7 services, loopback port 18080. 3 feeds verified live Dec 11 (CIRCL OSINT, Feodo Tracker, Emerging Threats). Local LLM is set to write a daily brief at 07:00. Caught abuse.ch moving URLhaus/ThreatFox behind a free Auth-Key (old URLs return 410). Never booted end to end, no Docker in the build environment.
-- **Phishing email analysis: IN PROGRESS.**
-- **Queued:** PCAP C2 hunt (parked until an isolated VM exists), Home SIEM, Honeypot (needs a VPS decision).
-- **Zoltra claims:** scan, investigate, fix via pull request, verify with a receipt; find-fix-verify; free scan at zoltra.io. All match Zoltra's positioning.
+Last updated Dec 15, 2026.

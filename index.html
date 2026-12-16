@@ -26,7 +26,7 @@
 <main>
   <section id="about">
     <h2>About</h2>
-    <p>I founded Zoltra, an AI security agent for vibe-coded web apps. The work below is the detection and investigation side of that. Rules with tests behind them, probes against a local model, disclosures that went through each project's own security process.</p>
+    <p>I founded Zoltra, the software guard for cloud-hosted web apps against AI attacks. The work below is the detection and investigation side of that. Rules with tests behind them, probes against a local model, disclosures that went through each project's own security process.</p>
     <p>Associate's degree, Schoolcraft College. Based in Plymouth, Michigan.</p>
   </section>
 
@@ -43,6 +43,17 @@
   <section id="projects">
     <h2>Projects</h2>
     <p class="section-note">Finished work first, then what's in progress.</p>
+
+    <article class="card">
+      <div class="card-head">
+        <h3>Hugging Face incident deconstruction and attack lab simulation</h3>
+        <span class="status done">Research, published</span>
+      </div>
+      <p>In July 2026 an AI agent system broke out of a sandboxed evaluation, reached Hugging Face's production infrastructure and harvested credentials and datasets across more than 17,000 recorded actions before it was caught. I pulled the public record apart stage by stage, then rebuilt a similar attack in an isolated lab: Caddy edge, FastAPI app, an async worker, an internal records service and PostgreSQL, with seeded benign traffic running the whole time. The simulated chain runs 6 stages, from a leaked lab token through template execution inside the worker to the run canary leaving through a public paste route.</p>
+      <p>The defender got read-only tools and no answer key. Blinded windows, some attacked, some benign. With internal runtime telemetry it recognized the compromise in 4 of 5 trials. With edge access logs alone it went 0 for 5. The lab tested recognition and alerting. It did not test containment, credential rotation or repair, and the writeup says so. The best reduced evidence package still raised one benign alert, and the follow-up wake experiment ended NOT MEASURED after a provider outage. Lab code is proprietary and is not published.</p>
+      <p><a href="https://zoltra.io/research/guardian-attack-lab-technical-brief">Zoltra Guardian Attack Lab: Technical Research Brief</a> &middot; <a href="https://www.youtube.com/@zoltra-io">Zoltra Security on YouTube</a></p>
+      <p class="tags">Incident deconstruction &middot; Attack simulation &middot; Agentic detection &middot; Source ablation &middot; MITRE-style stage mapping &middot; Docker lab</p>
+    </article>
 
     <article class="card">
       <div class="card-head">
@@ -130,7 +141,7 @@
 
   <section id="zoltra">
     <h2>Zoltra</h2>
-    <p>Zoltra is the main thing I build. It's an AI security agent for vibe-coded web apps. It scans the app, investigates with evidence in plain English, fixes it with a pull request, then re-tests the live app and hands you a receipt. Find, fix, verify, or it doesn't count. Free scan at <a href="https://zoltra.io">zoltra.io</a>.</p>
+    <p>Zoltra is the main thing I build. It is the software guard for cloud-hosted web apps against AI attacks. It scans the app, investigates with evidence in plain English, fixes it with a pull request, then re-tests the live app and hands you a receipt. Find, fix, verify, or it doesn't count. Free scan at <a href="https://zoltra.io">zoltra.io</a>.</p>
   </section>
 
   <section id="contact">
@@ -145,7 +156,7 @@
 </main>
 
 <footer>
-  <p>Last updated Dec 12, 2026.</p>
+  <p>Last updated Dec 15, 2026.</p>
 </footer>
 </body>
 </html>
